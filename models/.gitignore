@@ -1,0 +1,6 @@
+*.pt
+*.bin
+*.pth
+*.ckpt
+!.gitignore
+!models.json

@@ -1,0 +1,47 @@
+services:
+  api:
+    build: .
+    ports:
+      - "65000:8000"
+    volumes:
+      - ./models:/models
+    environment:
+      - WHISPER_MODELS_DIR=/models
+      - WHISPER_MODELS_CONFIG=/models/models.json
+      - WHISPER_MAX_UPLOAD_MB=200
+      - WHISPER_MAX_CONCURRENCY=2
+      - WHISPER_QUEUE_TIMEOUT_SEC=30
+      - PYTHONPATH=/app
+
+  mcp:
+    build: .
+    command: ["python", "-m", "whisper_server.mcp_server"]
+    ports:
+      - "65001:8001"
+    volumes:
+      - ./models:/models
+    environment:
+      - WHISPER_MODELS_DIR=/models
+      - WHISPER_MODELS_CONFIG=/models/models.json
+      - WHISPER_MAX_UPLOAD_MB=200
+      - WHISPER_MAX_CONCURRENCY=2
+      - WHISPER_QUEUE_TIMEOUT_SEC=30
+      - PYTHONPATH=/app
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "whisper_server/ui.py", "--server.address", "0.0.0.0"]
+    ports:
+      - "65002:8501"
+    volumes:
+      - ./models:/models
+    environment:
+      - WHISPER_MODELS_DIR=/models
+      - WHISPER_MODELS_CONFIG=/models/models.json
+      - WHISPER_MAX_UPLOAD_MB=200
+      - WHISPER_MAX_CONCURRENCY=2
+      - WHISPER_QUEUE_TIMEOUT_SEC=30
+      - PYTHONPATH=/app
+    # Development hot reload:
+    # volumes:
+    #   - ./whisper_server:/app/whisper_server

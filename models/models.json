@@ -1,0 +1,20 @@
+{
+  "default": "small",
+  "models": [
+    {
+      "id": "large-v3-turbo",
+      "label": "高精度・高速（推奨）",
+      "file": "large-v3-turbo.pt"
+    },
+    {
+      "id": "small",
+      "label": "軽量・試用向け",
+      "file": "small.pt"
+    },
+    {
+      "id": "tiny",
+      "label": "最小・動作確認向け",
+      "file": "tiny.pt"
+    }
+  ]
+}
